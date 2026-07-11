@@ -25,19 +25,3 @@ Redo >> getLastCardEffect [
 
 	^ lastCardEffect
 ]
-
-{ #category : 'testing' }
-Redo >> isRedo [
-
-	^ true
-]
-
-{ #category : 'as yet unclassified' }
-Redo >> resolveCardWith: aPreviousCard [
-
-	| resolved |
-	resolved := aPreviousCard.
-	[ resolved isRedo ] whileTrue: [ resolved := resolved getLastCardEffect ].
-	lastCardEffect := resolved.
-	^ self
-]

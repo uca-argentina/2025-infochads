@@ -16,9 +16,3 @@ Repeat >> canBePlayedAtAnyMoment [
 
 	^ true
 ]
-
-{ #category : 'testing' }
-Repeat >> isRepeat [
-
-	^ true
-]

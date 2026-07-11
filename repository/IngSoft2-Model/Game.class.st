@@ -307,8 +307,8 @@ Game >> move: aSpaceShip after: aDiceRoll [
 	self sumTo: aSpaceShip the: (Position at: aDiceRollWithEffect withLaps: 0).
 
 	self sumTo: aSpaceShip the: (board
-			 limitAdjustment: (spaceShipPositions at: aSpaceShip id)
-			 withTotalLaps: laps).
+			 limitAdjustmentAt: (spaceShipPositions at: aSpaceShip id)
+			 with: laps).
 
 	board
 		applyEffecOfPowerUpUponA: aSpaceShip
@@ -318,12 +318,12 @@ Game >> move: aSpaceShip after: aDiceRoll [
 	self
 		replacePositionOf: aSpaceShip
 		with:
-		(board checkForWormHole: (spaceShipPositions at: aSpaceShip id)).
+		(board positionAfterWormHole: (spaceShipPositions at: aSpaceShip id)).
 
 	spaceShips do: [ :ship |
 		self sumTo: ship the: (board
-				 limitAdjustment: (spaceShipPositions at: ship id)
-				 withTotalLaps: laps) ].
+				 limitAdjustmentAt: (spaceShipPositions at: ship id)
+				 with: laps) ].
 
 	self lookForBattle: aSpaceShip
 ]
